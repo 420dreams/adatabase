@@ -14,3 +14,12 @@ Schéma relationnel (R1, R2, R3)
 - Atelier(<u>id_atelier</u>, nom, date, duree, nombre_de_place, #id_benevole)
 - benevole_competences(<u>#id_benevole, #id_competences</u>)
 - personnes_atelier(<u>#id_personnes, #id_atelier</u>, presence)
+
+
+enum 
+ methode de depot
+ etat objets
+ statut objets
+ reparation resultats
+ mode de payement
+ 
