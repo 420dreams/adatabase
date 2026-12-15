@@ -12,7 +12,7 @@ CREATE TABLE personnes (
     prenom VARCHAR(50) NOT NULL,
     telephone VARCHAR(50) NOT NULL UNIQUE,
     email TEXT NOT NULL UNIQUE,
-    adherant BOOLEAN DEFAULT false , 
+    adherant BOOLEAN DEFAULT false,
     adresse TEXT NOT NULL
 );
 
@@ -40,7 +40,7 @@ CREATE TABLE benevoles(
     prenom VARCHAR(50) NOT NULL, 
     adresse TEXT NOT NULL,
     telephone VARCHAR(50) NOT NULL UNIQUE,
-    date_inscription DATE NOT NULL, 
+    date_inscription DATE NOT NULL
 );
 
 CREATE TABLE depot (
@@ -49,6 +49,7 @@ CREATE TABLE depot (
     nombre_d_objets INTEGER,  
     date_collecte DATE NOT NULL, 
     id_personnes INTEGER NOT NULL REFERENCES personnes(id)
+);
 
 CREATE TABLE atelier (
     id SERIAL PRIMARY KEY,
@@ -69,8 +70,13 @@ CREATE TABLE benevole_competences (
 CREATE TABLE objets (
     id SERIAL PRIMARY KEY,
     nom VARCHAR(50) NOT NULL,
+<<<<<<< HEAD
     etat etat_objets NOT NULL,
     statut statut_objets NOT NULL,
+=======
+    etat etat_objets NOT NULL,*
+    statut etat_statut NOT NULL,*
+>>>>>>> branch-rodrigo
     prix_reel NUMERIC(10,2),
     poids NUMERIC(10,2),
     id_depot INTEGER NOT NULL REFERENCES depot(id),
