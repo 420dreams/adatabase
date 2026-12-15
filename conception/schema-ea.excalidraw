@@ -1264,8 +1264,8 @@
     {
       "id": "Ax9Nkp-H83cTmg07oY8dy",
       "type": "rectangle",
-      "x": -1457.63072493382,
-      "y": -1665.8094839256296,
+      "x": -1458.6349860135813,
+      "y": -1666.813745005391,
       "width": 262.1158858955261,
       "height": 292.3927332879311,
       "angle": 0,
@@ -1283,8 +1283,8 @@
         "type": 3
       },
       "seed": 1567621190,
-      "version": 221,
-      "versionNonce": 291891562,
+      "version": 222,
+      "versionNonce": 1024325610,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1292,15 +1292,15 @@
           "id": "j1zoIAdm16JQNIeHCM1Gw"
         }
       ],
-      "updated": 1797256968763,
+      "updated": 1797331755558,
       "link": null,
       "locked": false
     },
     {
       "id": "j1zoIAdm16JQNIeHCM1Gw",
       "type": "text",
-      "x": -1421.7827200353734,
-      "y": -1619.613117281664,
+      "x": -1422.7869811151347,
+      "y": -1620.6173783614254,
       "width": 190.4198760986328,
       "height": 200,
       "angle": 0,
@@ -1316,11 +1316,11 @@
       "index": "aWV",
       "roundness": null,
       "seed": 732017946,
-      "version": 290,
-      "versionNonce": 1357518250,
+      "version": 291,
+      "versionNonce": 1763404458,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1797257244497,
+      "updated": 1797331755558,
       "link": null,
       "locked": false,
       "text": "vente\n\nid_vente\nid_objets\nprix_reel\nadherant\ndate\nmode_De_payement",

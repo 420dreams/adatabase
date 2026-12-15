@@ -40,7 +40,7 @@ CREATE TABLE benevoles(
     prenom VARCHAR(50) NOT NULL, 
     adresse TEXT NOT NULL,
     telephone VARCHAR(50) NOT NULL UNIQUE,
-    date_inscription DATE NOT NULL, 
+    date_inscription DATE NOT NULL
 );
 
 CREATE TABLE depot (
@@ -49,6 +49,7 @@ CREATE TABLE depot (
     nombre_d_objets INTEGER,  
     date_collecte DATE NOT NULL, 
     id_personnes INTEGER NOT NULL REFERENCES personnes(id)
+);
 
 CREATE TABLE atelier (
     id SERIAL PRIMARY KEY,
@@ -61,7 +62,7 @@ CREATE TABLE atelier (
 
 CREATE TABLE benevole_competences (
     id_benevoles INTEGER NOT NULL REFERENCES benevoles(id),
-    id_competences INTEGER NOT NULL REFERENCES competences(id)
+    id_competences INTEGER NOT NULL REFERENCES competences(id),
     PRIMARY KEY (id_benevoles, id_competences)
 
 );
@@ -92,6 +93,6 @@ CREATE TABLE reparation (
     temps VARCHAR(50) NOT NULL,
     resultats resultat NOT NULL,
     id_objets INTEGER NOT NULL REFERENCES objets(id),
-    id_benevoles INTEGER NOT NULL REFERENCES benevoles(id),
+    id_benevoles INTEGER NOT NULL REFERENCES benevoles(id)
 
 );
