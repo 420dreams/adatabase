@@ -70,18 +70,14 @@ CREATE TABLE benevole_competences (
 CREATE TABLE objets (
     id SERIAL PRIMARY KEY,
     nom VARCHAR(50) NOT NULL,
-<<<<<<< HEAD
     etat etat_objets NOT NULL,
     statut statut_objets NOT NULL,
-=======
-    etat etat_objets NOT NULL,*
-    statut etat_statut NOT NULL,*
->>>>>>> branch-rodrigo
-    prix_reel NUMERIC(10,2),
+    prix NUMERIC(10,2),
     poids NUMERIC(10,2),
+    date_mise_en_rayon DATE,
     id_depot INTEGER NOT NULL REFERENCES depot(id),
     id_categorie INTEGER NOT NULL REFERENCES categories(id),
-    id_vente INTEGER NOT NULL REFERENCES vente(id)
+    id_vente INTEGER REFERENCES vente(id)
 );
 
 CREATE TABLE personnes_atelier (
