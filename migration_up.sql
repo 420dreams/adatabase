@@ -70,7 +70,7 @@ CREATE TABLE objets (
     id SERIAL PRIMARY KEY,
     nom VARCHAR(50) NOT NULL,
     etat etat_objets NOT NULL,
-    statut etat_statut NOT NULL,
+    statut statut_objets NOT NULL,
     prix_reel NUMERIC(10,2),
     poids NUMERIC(10,2),
     id_depot INTEGER NOT NULL REFERENCES depot(id),
