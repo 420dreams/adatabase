@@ -49,6 +49,7 @@ CREATE TABLE depot (
     nombre_d_objets INTEGER,  
     date_collecte DATE NOT NULL, 
     id_personnes INTEGER NOT NULL REFERENCES personnes(id)
+);
 
 CREATE TABLE atelier (
     id SERIAL PRIMARY KEY,
@@ -69,8 +70,8 @@ CREATE TABLE benevole_competences (
 CREATE TABLE objets (
     id SERIAL PRIMARY KEY,
     nom VARCHAR(50) NOT NULL,
-    etat etat_objets NOT NULL,
-    statut etat_statut NOT NULL,
+    etat etat_objets NOT NULL,*
+    statut etat_statut NOT NULL,*
     prix_reel NUMERIC(10,2),
     poids NUMERIC(10,2),
     id_depot INTEGER NOT NULL REFERENCES depot(id),
