@@ -3,7 +3,6 @@ CREATE TYPE etat_objets AS ENUM ('bon état', 'à réparer', 'hors service');
 CREATE TYPE statut_objets AS ENUM ('arrivé', 'en réparation', 'en rayon', 'vendu', 'recyclé');
 CREATE TYPE reparation_resultats AS ENUM ('réussie','échouée');
 CREATE TYPE mode_de_payement AS ENUM ('espèces', 'carte', 'chèque');
-CREATE TYPE resultat AS ENUM ('reussie', 'echouee');
 
 
 CREATE TABLE personnes (
@@ -92,7 +91,7 @@ CREATE TABLE reparation (
     id SERIAL PRIMARY KEY,
     date_reparation DATE NOT NULL,
     temps VARCHAR(50) NOT NULL,
-    resultats resultat NOT NULL,
+    resultats reparation_resultats NOT NULL,
     id_objets INTEGER NOT NULL REFERENCES objets(id),
     id_benevoles INTEGER NOT NULL REFERENCES benevoles(id)
 
