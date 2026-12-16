@@ -17,5 +17,4 @@ DROP TYPE IF EXISTS methode_de_depot;
 DROP TYPE IF EXISTS etat_objets;
 DROP TYPE IF EXISTS statut_objets;
 DROP TYPE IF EXISTS reparation_resultats;
-DROP TYPE IF EXISTS mode_de_payement;
-DROP TYPE IF EXISTS resultat;
+DROP TYPE IF EXISTS mode_de_paiement;

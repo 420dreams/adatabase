@@ -1,11 +1,11 @@
 dictionnaire de données
 
-depot(id_depot, methode_De_collecte, nombre_d'objets,  date_collecte, nom, telephone, adherante)
+depot(id_depot, recup, nombre_objets,  date_collecte, nom, telephone, adherent)
 objets(id_objets, id_depot, nom_objets, categorie, etat, statut,  poids)
-categorie(id_categorie, nom_categorie)
-benevoles(nom, prenom, adresse, telephone, date d'inscription, id_benevole, competences)
+categories(id_categorie, nom_categorie)
+benevoles(nom, prenom, adresse, telephone, date_inscription, id_benevoles, competences)
 competences(id_competences, nom_competences )
-reparation(id_reparation, id_benevole, id_objets, temps, resultats, date)
-vente(id_vente, id_objets, prix, prix_reel, date, adhérant, mode_De_payement)
-atelier(id_atelier, nom, date, duree, nombre_de_place, id_benevole)
-personnes(id_personnes, nom, prenom, telephone, email, adherant, adresse)
+reparation(id_reparation, id_benevoles, id_objets, temps, resultats, date_reparation)
+vente(id_vente, id_objets, prix, prix_reel, date_vente, adherent, reglement)
+atelier(id_atelier, nom, date_atelier, duree, nombre_de_place, id_benevoles)
+personnes(id_personnes, nom, prenom, telephone, email, adherent, adresse)

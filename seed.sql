@@ -12,7 +12,7 @@ TRUNCATE reparation, personnes_atelier, objets, benevole_competences, atelier,
 RESTART IDENTITY;
 
 -- 12 personnes (donatrices, acheteuses ou inscrites aux ateliers)
-INSERT INTO personnes (nom, prenom, telephone, email, adherant, adresse) VALUES
+INSERT INTO personnes (nom, prenom, telephone, email, adherent, adresse) VALUES
 ('Lefebvre',  'Martine',  '06 39 98 10 01', 'martine.lefebvre@example.com', true,  '12 rue des Lilas'),       -- 1
 ('Benali',    'Karim',    '06 39 98 10 02', 'karim.benali@example.com',     true,  '4 avenue Jean Jaurès'),   -- 2
 ('Moreau',    'Sophie',   '06 39 98 10 03', 'sophie.moreau@example.com',    false, '27 rue Victor Hugo'),     -- 3
@@ -48,7 +48,7 @@ INSERT INTO categories (nom) VALUES
 ('sport et loisirs'); -- 8
 
 -- 12 ventes : prix_reel = total payé au passage en caisse (remise pour les adhérents)
-INSERT INTO vente (prix_reel, date_vente, adherant, reglement) VALUES
+INSERT INTO vente (prix_reel, date_vente, adherent, reglement) VALUES
 ( 85.00, CURRENT_DATE - 300, true,  'carte'),    -- 1
 ( 75.00, CURRENT_DATE - 270, true,  'chèque'),   -- 2
 (130.00, CURRENT_DATE - 235, false, 'carte'),    -- 3
@@ -78,28 +78,28 @@ INSERT INTO benevoles (nom, prenom, adresse, telephone, date_inscription) VALUES
 ('Mansouri',  'Leïla',    '16 boulevard Gambetta',   '06 39 98 20 12', '2025-01-30');  -- 12
 
 -- 21 dépôts : Martine (1) en a fait 5, Paulo (4) en a fait 4, Karim (2) en a fait 3
-INSERT INTO depot (recup, nombre_d_objets, date_collecte, id_personnes) VALUES
-('collecte a domicile', 3, CURRENT_DATE - 330, 1),   -- 1
-('depot magasin',       2, CURRENT_DATE - 318, 2),   -- 2
-('depot magasin',       2, CURRENT_DATE - 300, 3),   -- 3
-('collecte a domicile', 3, CURRENT_DATE - 285, 4),   -- 4
-('depot magasin',       2, CURRENT_DATE - 262, 1),   -- 5
-('depot magasin',       2, CURRENT_DATE - 245, 5),   -- 6
-('collecte a domicile', 2, CURRENT_DATE - 230, 6),   -- 7
-('depot magasin',       2, CURRENT_DATE - 210, 4),   -- 8
-('depot magasin',       2, CURRENT_DATE - 190, 7),   -- 9
-('depot magasin',       2, CURRENT_DATE - 170, 2),   -- 10
-('depot magasin',       2, CURRENT_DATE - 150, 1),   -- 11
-('collecte a domicile', 3, CURRENT_DATE - 130, 8),   -- 12
-('depot magasin',       2, CURRENT_DATE - 110, 4),   -- 13
-('depot magasin',       2, CURRENT_DATE - 90,  9),   -- 14
-('depot magasin',       2, CURRENT_DATE - 72,  1),   -- 15
-('collecte a domicile', 2, CURRENT_DATE - 50,  10),  -- 16
-('depot magasin',       2, CURRENT_DATE - 40,  4),   -- 17
-('depot magasin',       2, CURRENT_DATE - 30,  2),   -- 18
-('depot magasin',       2, CURRENT_DATE - 20,  11),  -- 19
-('collecte a domicile', 3, CURRENT_DATE - 10,  1),   -- 20
-('depot magasin',       2, CURRENT_DATE - 3,   12);  -- 21
+INSERT INTO depot (recup, nombre_objets, date_collecte, id_personnes) VALUES
+('collecte à domicile', 3, CURRENT_DATE - 330, 1),   -- 1
+('dépôt magasin',       2, CURRENT_DATE - 318, 2),   -- 2
+('dépôt magasin',       2, CURRENT_DATE - 300, 3),   -- 3
+('collecte à domicile', 3, CURRENT_DATE - 285, 4),   -- 4
+('dépôt magasin',       2, CURRENT_DATE - 262, 1),   -- 5
+('dépôt magasin',       2, CURRENT_DATE - 245, 5),   -- 6
+('collecte à domicile', 2, CURRENT_DATE - 230, 6),   -- 7
+('dépôt magasin',       2, CURRENT_DATE - 210, 4),   -- 8
+('dépôt magasin',       2, CURRENT_DATE - 190, 7),   -- 9
+('dépôt magasin',       2, CURRENT_DATE - 170, 2),   -- 10
+('dépôt magasin',       2, CURRENT_DATE - 150, 1),   -- 11
+('collecte à domicile', 3, CURRENT_DATE - 130, 8),   -- 12
+('dépôt magasin',       2, CURRENT_DATE - 110, 4),   -- 13
+('dépôt magasin',       2, CURRENT_DATE - 90,  9),   -- 14
+('dépôt magasin',       2, CURRENT_DATE - 72,  1),   -- 15
+('collecte à domicile', 2, CURRENT_DATE - 50,  10),  -- 16
+('dépôt magasin',       2, CURRENT_DATE - 40,  4),   -- 17
+('dépôt magasin',       2, CURRENT_DATE - 30,  2),   -- 18
+('dépôt magasin',       2, CURRENT_DATE - 20,  11),  -- 19
+('collecte à domicile', 3, CURRENT_DATE - 10,  1),   -- 20
+('dépôt magasin',       2, CURRENT_DATE - 3,   12);  -- 21
 
 -- 5 ateliers (durée en heures). « Répare ton vélo » est proposé deux fois, le dernier est à venir
 INSERT INTO atelier (nom, date_atelier, duree, nombre_de_place, id_benevoles) VALUES
@@ -184,21 +184,21 @@ INSERT INTO personnes_atelier (id_personnes, id_atelier, presence) VALUES
 
 -- 16 réparations (temps en heures, toujours un nombre pour pouvoir faire temps::numeric)
 INSERT INTO reparation (date_reparation, temps, resultats, id_objets, id_benevoles) VALUES
-(CURRENT_DATE - 318, '4',    'reussie', 2,  1),
-(CURRENT_DATE - 290, '1.5',  'echouee', 7,  3),
-(CURRENT_DATE - 272, '6',    'reussie', 9,  5),
-(CURRENT_DATE - 252, '2',    'reussie', 11, 3),
-(CURRENT_DATE - 238, '1',    'echouee', 13, 9),   -- vélo enfant : premier essai
-(CURRENT_DATE - 230, '3.5',  'reussie', 13, 7),   -- vélo enfant : second essai
-(CURRENT_DATE - 200, '5',    'reussie', 18, 11),
-(CURRENT_DATE - 160, '1',    'reussie', 22, 5),
-(CURRENT_DATE - 115, '7.5',  'reussie', 27, 1),
-(CURRENT_DATE - 100, '2.5',  'reussie', 28, 3),
-(CURRENT_DATE - 65,  '1.5',  'echouee', 32, 11),  -- cafetière : premier essai
-(CURRENT_DATE - 58,  '2',    'echouee', 32, 5),   -- cafetière : second essai, puis recyclage
-(CURRENT_DATE - 61,  '2',    'reussie', 33, 7),
-(CURRENT_DATE - 36,  '3',    'reussie', 35, 3),
-(CURRENT_DATE - 29,  '1.5',  'reussie', 37, 12),
-(CURRENT_DATE - 12,  '2',    'echouee', 39, 11);  -- robot de cuisine : toujours en réparation
+(CURRENT_DATE - 318, '4',    'réussie', 2,  1),
+(CURRENT_DATE - 290, '1.5',  'échouée', 7,  3),
+(CURRENT_DATE - 272, '6',    'réussie', 9,  5),
+(CURRENT_DATE - 252, '2',    'réussie', 11, 3),
+(CURRENT_DATE - 238, '1',    'échouée', 13, 9),   -- vélo enfant : premier essai
+(CURRENT_DATE - 230, '3.5',  'réussie', 13, 7),   -- vélo enfant : second essai
+(CURRENT_DATE - 200, '5',    'réussie', 18, 11),
+(CURRENT_DATE - 160, '1',    'réussie', 22, 5),
+(CURRENT_DATE - 115, '7.5',  'réussie', 27, 1),
+(CURRENT_DATE - 100, '2.5',  'réussie', 28, 3),
+(CURRENT_DATE - 65,  '1.5',  'échouée', 32, 11),  -- cafetière : premier essai
+(CURRENT_DATE - 58,  '2',    'échouée', 32, 5),   -- cafetière : second essai, puis recyclage
+(CURRENT_DATE - 61,  '2',    'réussie', 33, 7),
+(CURRENT_DATE - 36,  '3',    'réussie', 35, 3),
+(CURRENT_DATE - 29,  '1.5',  'réussie', 37, 12),
+(CURRENT_DATE - 12,  '2',    'échouée', 39, 11);  -- robot de cuisine : toujours en réparation
 
 COMMIT;

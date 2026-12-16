@@ -1,1 +1,1 @@
-On aura 2 entiter distincte pour les 4, une pour les benevoles qui participes au activiter de l'association et une entiter pour les personnes qui relier les 3 autres a savoir s'inscrire au activiter, faire des donnation, ou acheter dans le magasin.
+On aura 2 entités distinctes pour les 4, une pour les bénévoles qui participent aux activités de l'association et une entité pour les personnes qui relie les 3 autres à savoir s'inscrire aux activités, faire des donations, ou acheter dans le magasin.
